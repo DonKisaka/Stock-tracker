@@ -1,5 +1,10 @@
 package com.example.stock_tracker.dto;
 
-public record StockResponse (
+import lombok.Builder;
 
+@Builder
+public record StockResponse (
+        String symbol,
+        double price,
+        String lastUpdated
 ) {}

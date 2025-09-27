@@ -1,5 +1,6 @@
 package com.example.stock_tracker.client;
 
+import com.example.stock_tracker.dto.AlphaVantageResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -18,6 +19,14 @@ public class StockClient {
 
     public AlphaVantageResponse getStockQuote(String symbol) {
         return webClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .queryParam("function", "GLOBAL_QUOTE")
+                        .queryParam("symbol", symbol)
+                        .queryParam("apikey", apiKey)
+                        .build())
+                .retrieve()
+                .bodyToMono(AlphaVantageResponse.class)
+                .block();
     }
 
 }
